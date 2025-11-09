@@ -1,0 +1,274 @@
+{
+  "scenarios": [
+    {
+      "id": "scenario_1",
+      "name": "First-Time Finance Manager Clicks BEC Email",
+      "description": "Finance Manager with no prior phishing clicks suddenly clicks a sophisticated CEO wire transfer email. Critical risk due to role + attack type.",
+      "user": {
+        "id": "u_finance_001",
+        "name": "Alex Chen",
+        "email": "alex.chen@acmecorp.com",
+        "job_title": "Finance Manager",
+        "department": "Finance",
+        "company_name": "Acme Corp",
+        "employee_id": "E12345",
+        "manager_name": "Jamie Patel",
+        "ceo_name": "Sam Rivera"
+      },
+      "user_history": {
+        "total_sent": 1,
+        "total_clicks": 1,
+        "total_reports": 0,
+        "total_successes": 0,
+        "previous_clicks": [],
+        "modules_assigned": [],
+        "modules_completed": [],
+        "trend": "stable",
+        "improvement_rate": 0.0
+      },
+      "clicked_template": {
+        "template_id": "CEO_WIRE_F002",
+        "title": "Urgent Wire Transfer Request",
+        "category": "CEO Fraud / BEC",
+        "complexity": "Hard",
+        "target_roles": "Finance, Accounting, AP",
+        "subject": "Urgent: Acquisition Wire Transfer - Confidential"
+      },
+      "expected_outcomes": {
+        "primary_weakness": "Authority verification and BEC awareness",
+        "risk_level": "critical",
+        "modules_assigned": 2,
+        "top_module": "bec-awareness",
+        "priority": "critical"
+      }
+    },
+    {
+      "id": "scenario_2",
+      "name": "Repeat Clicker - Credential Harvesting Pattern",
+      "description": "HR Coordinator has clicked 3 credential harvesting emails in 2 months. Shows systemic lack of credential protection awareness.",
+      "user": {
+        "id": "u_hr_002",
+        "name": "Morgan Taylor",
+        "email": "morgan.taylor@acmecorp.com",
+        "job_title": "HR Coordinator",
+        "department": "Human Resources",
+        "company_name": "Acme Corp",
+        "employee_id": "E54321",
+        "manager_name": "Robin Lee",
+        "ceo_name": "Sam Rivera"
+      },
+      "user_history": {
+        "total_sent": 8,
+        "total_clicks": 3,
+        "total_reports": 2,
+        "total_successes": 2,
+        "previous_clicks": [
+          {
+            "template_id": "O365_STORAGE_T003",
+            "category": "Credential Harvesting",
+            "clicked_at": "2025-09-15T10:30:00Z"
+          },
+          {
+            "template_id": "PAYROLL_LOGIN_H001",
+            "category": "Credential Harvesting / Payroll Fraud",
+            "clicked_at": "2025-10-05T14:20:00Z"
+          }
+        ],
+        "modules_assigned": [
+          {
+            "module_id": "url-inspection",
+            "assigned_at": "2025-09-15T11:00:00Z",
+            "status": "not_started"
+          }
+        ],
+        "modules_completed": [],
+        "trend": "declining",
+        "improvement_rate": -0.3
+      },
+      "clicked_template": {
+        "template_id": "BENEFITS_PORTAL_H003",
+        "title": "Benefits Portal Login Required",
+        "category": "Credential Harvesting",
+        "complexity": "Medium",
+        "target_roles": "All Employees",
+        "subject": "Action Required: Update Your Benefits Information"
+      },
+      "expected_outcomes": {
+        "primary_weakness": "Credential protection and fake login recognition",
+        "risk_level": "high",
+        "modules_assigned": 2,
+        "top_module": "credential-protection",
+        "priority": "high",
+        "escalation": "Manager notification recommended"
+      }
+    },
+    {
+      "id": "scenario_3",
+      "name": "Cross-Category Clicker - Needs Fundamentals",
+      "description": "IT Engineer has clicked 4 different types of phishing (BEC, credential, malware, domain spoof). Lacks foundational email security knowledge.",
+      "user": {
+        "id": "u_it_003",
+        "name": "Jordan Kim",
+        "email": "jordan.kim@acmecorp.com",
+        "job_title": "IT Engineer",
+        "department": "Information Technology",
+        "company_name": "Acme Corp",
+        "employee_id": "E99876",
+        "manager_name": "Casey Williams",
+        "ceo_name": "Sam Rivera"
+      },
+      "user_history": {
+        "total_sent": 10,
+        "total_clicks": 4,
+        "total_reports": 3,
+        "total_successes": 3,
+        "previous_clicks": [
+          {
+            "template_id": "CEO_WIRE_F002",
+            "category": "CEO Fraud / BEC",
+            "clicked_at": "2025-08-10T09:15:00Z"
+          },
+          {
+            "template_id": "O365_STORAGE_T003",
+            "category": "Credential Harvesting",
+            "clicked_at": "2025-09-01T16:45:00Z"
+          },
+          {
+            "template_id": "SOFTWARE_UPDATE_T004",
+            "category": "Malware Delivery",
+            "clicked_at": "2025-10-10T11:30:00Z"
+          }
+        ],
+        "modules_assigned": [],
+        "modules_completed": [],
+        "trend": "stable",
+        "improvement_rate": -0.1
+      },
+      "clicked_template": {
+        "template_id": "GITHUB_SECURITY_T005",
+        "title": "GitHub Security Alert - Action Required",
+        "category": "Credential Harvesting + Domain Spoofing",
+        "complexity": "Very Hard",
+        "target_roles": "IT, Engineering, DevOps",
+        "subject": "Critical: Suspicious Activity on Your GitHub Account"
+      },
+      "expected_outcomes": {
+        "primary_weakness": "Foundational email security and authentication",
+        "risk_level": "high",
+        "modules_assigned": 2,
+        "top_module": "email-auth-basics",
+        "secondary_module": "credential-protection",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "scenario_4",
+      "name": "High Performer - Advanced Attack Only",
+      "description": "Security-aware exec has successfully reported 10 phishing emails, but clicked 1 advanced homograph attack. Only needs advanced training.",
+      "user": {
+        "id": "u_exec_004",
+        "name": "Riley Zhang",
+        "email": "riley.zhang@acmecorp.com",
+        "job_title": "VP of Operations",
+        "department": "Executive",
+        "company_name": "Acme Corp",
+        "employee_id": "E10001",
+        "manager_name": "Sam Rivera",
+        "ceo_name": "Sam Rivera"
+      },
+      "user_history": {
+        "total_sent": 12,
+        "total_clicks": 1,
+        "total_reports": 10,
+        "total_successes": 10,
+        "previous_clicks": [],
+        "modules_assigned": [],
+        "modules_completed": [
+          "url-inspection",
+          "email-auth-basics",
+          "credential-protection"
+        ],
+        "trend": "improving",
+        "improvement_rate": 0.8
+      },
+      "clicked_template": {
+        "template_id": "HOMOGRAPH_ADVANCED_001",
+        "title": "Dropbox Security Update",
+        "category": "Advanced Domain Spoofing / Homograph Attack",
+        "complexity": "Very Hard",
+        "target_roles": "All Employees",
+        "subject": "Security Alert: Verify Your Dropbox Account"
+      },
+      "expected_outcomes": {
+        "primary_weakness": "Advanced domain spoofing techniques (homograph/IDN)",
+        "risk_level": "medium",
+        "modules_assigned": 1,
+        "top_module": "domain-spoofing",
+        "priority": "medium"
+      }
+    },
+    {
+      "id": "scenario_5",
+      "name": "User with Progress - Continuing Journey",
+      "description": "Sales rep clicked twice before, completed 2 modules, now clicks social engineering email. System should recognize progress and assign next-level training.",
+      "user": {
+        "id": "u_sales_005",
+        "name": "Avery Johnson",
+        "email": "avery.johnson@acmecorp.com",
+        "job_title": "Sales Representative",
+        "department": "Sales",
+        "company_name": "Acme Corp",
+        "employee_id": "E77777",
+        "manager_name": "Drew Martinez",
+        "ceo_name": "Sam Rivera"
+      },
+      "user_history": {
+        "total_sent": 6,
+        "total_clicks": 2,
+        "total_reports": 3,
+        "total_successes": 3,
+        "previous_clicks": [
+          {
+            "template_id": "PACKAGE_DELIVERY_001",
+            "category": "Social Engineering / Package Delivery",
+            "clicked_at": "2025-09-01T10:00:00Z"
+          }
+        ],
+        "modules_assigned": [
+          {
+            "module_id": "url-inspection",
+            "assigned_at": "2025-09-01T11:00:00Z",
+            "status": "completed"
+          },
+          {
+            "module_id": "pressure-tactics",
+            "assigned_at": "2025-09-01T11:00:00Z",
+            "status": "completed"
+          }
+        ],
+        "modules_completed": [
+          "url-inspection",
+          "pressure-tactics"
+        ],
+        "trend": "improving",
+        "improvement_rate": 0.2
+      },
+      "clicked_template": {
+        "template_id": "VENDOR_PRETEXTING_002",
+        "title": "Vendor Account Update Required",
+        "category": "Social Engineering / Pretexting",
+        "complexity": "Hard",
+        "target_roles": "Sales, Procurement, Finance",
+        "subject": "Important: Vendor Portal Credentials Expiring Soon"
+      },
+      "expected_outcomes": {
+        "primary_weakness": "Social engineering and pretexting tactics",
+        "risk_level": "medium",
+        "modules_assigned": 1,
+        "top_module": "social-engineering",
+        "priority": "medium",
+        "recognition": "Should acknowledge completed modules and progress"
+      }
+    }
+  ]
+}
