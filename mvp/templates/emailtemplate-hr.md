@@ -30,7 +30,7 @@ Department: [DEPARTMENT]
 IMPORTANT: Failure to verify will result in your next paycheck being mailed via paper check, which may cause a 5-7 day delay.
 
 Verify your direct deposit now:
-https://payroll-verify.company-benefits.com/login?emp=[EMPLOYEE_ID]
+{{tracking_link}}
 
 You will need:
 - Current banking routing number
@@ -78,7 +78,7 @@ If you miss this deadline:
 - Life insurance coverage will lapse
 
 Complete enrollment immediately:
-https://benefits-portal.company-hr.com/enroll/[EMPLOYEE_ID]
+{{tracking_link}}
 
 You will need to provide:
 - Social Security Number (for verification)
@@ -126,7 +126,7 @@ This audit includes verification of:
 - I-9 compliance documentation
 
 Access the secure audit portal:
-https://compliance-audit.workday-verify.com/hr/audit/[EMPLOYEE_ID]
+{{tracking_link}}
 
 Login with your HR credentials to begin verification.
 
@@ -171,7 +171,7 @@ Delivery Status: FAILED - Address Verification Needed
 Your package is currently being held at our local facility and will be returned to sender in 48 hours if not claimed.
 
 Update your delivery address now:
-https://amazon-tracking.delivery-services.com/update/[USER_ID]
+{{tracking_link}}
 
 Tracking Number: 1Z999AA1[DOC_ID]
 
@@ -208,7 +208,7 @@ Who's Viewing Your Profile:
 - CTO at Startup Inc. (6 days ago)
 
 See who else viewed your profile (Premium members only):
-https://linkedin-profile.career-network.com/views/[USER_ID]
+{{tracking_link}}
 
 Upgrade to Premium to see all 47 people who viewed your profile this month.
 

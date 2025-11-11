@@ -51,9 +51,10 @@ app.add_middleware(
 
 
 # Mount routes
-from .routes import router  # noqa: E402
+from .routes import router, tracking_router  # noqa: E402
 
 app.include_router(router, prefix="/api")
+app.include_router(tracking_router)  # No prefix for tracking (external URLs)
 
 
 @app.get("/health")

@@ -1,51 +1,559 @@
-<!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PhishGuard MVP Admin</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DrPhish Admin Dashboard</title>
     <style>
-      body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu;max-width:900px;margin:40px auto;padding:0 16px}
-      h1{margin-bottom:8px}
-      pre{background:#f6f8fa;padding:12px;border-radius:6px;overflow:auto}
-      .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-      .card{border:1px solid #e5e7eb;border-radius:8px;padding:12px}
-    </style>
-  </head>
-  <body>
-    <h1>PhishGuard MVP Admin</h1>
-    <p>Quick view of candidates, events, and assignments.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Daily Candidates</h3>
-        <button onclick="loadCandidates()">Refresh</button>
-        <pre id="candidates">[]</pre>
-      </div>
-      <div class="card">
-        <h3>Ask Training Chatbot</h3>
-        <input id="q" placeholder="Ask a question about training" style="width:100%;padding:8px" />
-        <button onclick="ask()">Ask</button>
-        <pre id="answer"></pre>
-      </div>
-    </div>
-    <div class="card" style="margin-top:16px">
-      <h3>Assignments (file-backed)</h3>
-      <p>Open <code>mvp/data/assignments.json</code> in your editor to view updates.</p>
-    </div>
-    <script>
-      async function loadCandidates(){
-        const r = await fetch('/api/schedule/daily');
-        const j = await r.json();
-        document.getElementById('candidates').textContent = JSON.stringify(j, null, 2);
-      }
-      async function ask(){
-        const q = document.getElementById('q').value;
-        const r = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({question:q})});
-        const j = await r.json();
-        document.getElementById('answer').textContent = j.answer || '';
-      }
-      loadCandidates();
-    </script>
-  </body>
-  </html>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f7fafc;
+            color: #2d3748;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .header .last-updated {
+            margin-top: 10px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .stat-card .label {
+            font-size: 14px;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .stat-card .subtext {
+            font-size: 14px;
+            color: #a0aec0;
+        }
+
+        .stat-card.sent .value { color: #667eea; }
+        .stat-card.opened .value { color: #48bb78; }
+        .stat-card.clicked .value { color: #f6ad55; }
+        .stat-card.reported .value { color: #4299e1; }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section h2 {
+            font-size: 22px;
+            color: #2d3748;
+        }
+
+        .refresh-btn {
+            padding: 8px 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .refresh-btn:hover {
+            background: #5a67d8;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table thead {
+            background: #f7fafc;
+        }
+
+        .table th {
+            text-align: left;
+            padding: 12px;
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .table td {
+            padding: 12px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .table tr:hover {
+            background: #f7fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge.high { background: #fed7d7; color: #742a2a; }
+        .badge.medium { background: #feebc8; color: #7c2d12; }
+        .badge.low { background: #c6f6d5; color: #22543d; }
+
+        .badge.sent { background: #e6f3ff; color: #2c5282; }
+        .badge.opened { background: #c6f6d5; color: #22543d; }
+        .badge.clicked { background: #feebc8; color: #7c2d12; }
+        .badge.reported { background: #bee3f8; color: #2c5282; }
+
+        .activity-item {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-info {
+            flex: 1;
+        }
+
+        .activity-info .subject {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .activity-info .meta {
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .activity-time {
+            font-size: 13px;
+            color: #a0aec0;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: #f7fafc;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .status-indicator.active { background: #48bb78; }
+        .status-indicator.warning { background: #f6ad55; }
+        .status-indicator.inactive { background: #cbd5e0; }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #a0aec0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        .template-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .template-item:last-child {
+            border-bottom: none;
+        }
+
+        .template-name {
+            font-weight: 600;
+        }
+
+        .template-stats {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎣 DrPhish Admin Dashboard</h1>
+        <p>Real-time phishing simulation campaign analytics</p>
+        <div class="last-updated">Last updated: <span id="last-updated">--</span></div>
+    </div>
+
+    <div class="container">
+        <!-- Campaign Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card sent">
+                <div class="label">Total Sent</div>
+                <div class="value" id="stat-sent">--</div>
+                <div class="subtext">Phishing emails delivered</div>
+            </div>
+            <div class="stat-card opened">
+                <div class="label">Opened</div>
+                <div class="value" id="stat-opened">--</div>
+                <div class="subtext"><span id="open-rate">--</span>% open rate</div>
+            </div>
+            <div class="stat-card clicked">
+                <div class="label">Clicked</div>
+                <div class="value" id="stat-clicked">--</div>
+                <div class="subtext"><span id="click-rate">--</span>% click rate</div>
+            </div>
+            <div class="stat-card reported">
+                <div class="label">Reported</div>
+                <div class="value" id="stat-reported">--</div>
+                <div class="subtext"><span id="report-rate">--</span>% report rate</div>
+            </div>
+        </div>
+
+        <!-- Training & Templates -->
+        <div class="grid-2">
+            <div class="section">
+                <div class="section-header">
+                    <h2>📚 Training Progress</h2>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="font-weight: 600;">Module Completion</span>
+                        <span id="training-completion-rate">--</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="training-progress" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-around; text-align: center;">
+                    <div>
+                        <div style="font-size: 28px; font-weight: 700; color: #667eea;" id="total-assignments">--</div>
+                        <div style="font-size: 14px; color: #718096;">Total Assigned</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 28px; font-weight: 700; color: #48bb78;" id="completed-assignments">--</div>
+                        <div style="font-size: 14px; color: #718096;">Completed</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2>📧 Template Performance</h2>
+                </div>
+                <div id="template-list" style="max-height: 300px; overflow-y: auto;">
+                    <div class="no-data">Loading templates...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Statistics -->
+        <div class="section">
+            <div class="section-header">
+                <h2>👥 User Risk Analysis</h2>
+                <button class="refresh-btn" onclick="loadStats()">↻ Refresh</button>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Job Title</th>
+                            <th>Emails Sent</th>
+                            <th>Click Rate</th>
+                            <th>Report Rate</th>
+                            <th>Risk Level</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-table">
+                        <tr>
+                            <td colspan="6" class="no-data">Loading user data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="section">
+            <div class="section-header">
+                <h2>🕒 Recent Activity</h2>
+            </div>
+            <div id="recent-activity">
+                <div class="no-data">Loading recent activity...</div>
+            </div>
+        </div>
+
+        <!-- System Health -->
+        <div class="section">
+            <div class="section-header">
+                <h2>⚙️ System Health</h2>
+            </div>
+            <div class="system-status">
+                <div class="status-indicator" id="sendgrid-status"></div>
+                <div>
+                    <strong>SendGrid Integration</strong>
+                    <div style="font-size: 13px; color: #718096;" id="sendgrid-text">--</div>
+                </div>
+            </div>
+            <div class="system-status">
+                <div class="status-indicator active"></div>
+                <div>
+                    <strong>Data Storage</strong>
+                    <div style="font-size: 13px; color: #718096;" id="storage-text">--</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let refreshInterval;
+
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/admin/stats');
+                const data = await response.json();
+
+                // Update timestamp
+                const date = new Date(data.generated_at);
+                document.getElementById('last-updated').textContent = date.toLocaleString();
+
+                // Campaign stats
+                const { campaign_stats } = data;
+                document.getElementById('stat-sent').textContent = campaign_stats.total_sent;
+                document.getElementById('stat-opened').textContent = campaign_stats.total_opened;
+                document.getElementById('stat-clicked').textContent = campaign_stats.total_clicked;
+                document.getElementById('stat-reported').textContent = campaign_stats.total_reported;
+                document.getElementById('open-rate').textContent = campaign_stats.open_rate;
+                document.getElementById('click-rate').textContent = campaign_stats.click_rate;
+                document.getElementById('report-rate').textContent = campaign_stats.report_rate;
+
+                // Training stats
+                const { training_stats } = data;
+                document.getElementById('total-assignments').textContent = training_stats.total_assignments;
+                document.getElementById('completed-assignments').textContent = training_stats.completed_assignments;
+                document.getElementById('training-completion-rate').textContent = training_stats.completion_rate + '%';
+                document.getElementById('training-progress').style.width = training_stats.completion_rate + '%';
+
+                // Template usage
+                const templateList = document.getElementById('template-list');
+                if (Object.keys(data.template_usage).length > 0) {
+                    templateList.innerHTML = '';
+                    for (const [templateId, stats] of Object.entries(data.template_usage)) {
+                        const div = document.createElement('div');
+                        div.className = 'template-item';
+                        div.innerHTML = `
+                            <div>
+                                <div class="template-name">${templateId}</div>
+                                <div class="template-stats">Sent: ${stats.sent} | Clicked: ${stats.clicked}</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 20px; font-weight: 700; color: ${stats.click_rate > 50 ? '#f6ad55' : '#48bb78'};">
+                                    ${stats.click_rate}%
+                                </div>
+                                <div style="font-size: 12px; color: #718096;">Click Rate</div>
+                            </div>
+                        `;
+                        templateList.appendChild(div);
+                    }
+                } else {
+                    templateList.innerHTML = '<div class="no-data">No template data yet</div>';
+                }
+
+                // User stats
+                const userTable = document.getElementById('user-table');
+                if (data.user_stats.length > 0) {
+                    userTable.innerHTML = data.user_stats.map(user => `
+                        <tr>
+                            <td><strong>${user.name}</strong></td>
+                            <td>${user.job_title}</td>
+                            <td>${user.emails_sent}</td>
+                            <td>${user.click_rate}%</td>
+                            <td>${user.report_rate}%</td>
+                            <td><span class="badge ${user.risk_level}">${user.risk_level.toUpperCase()}</span></td>
+                        </tr>
+                    `).join('');
+                } else {
+                    userTable.innerHTML = '<tr><td colspan="6" class="no-data">No user data yet</td></tr>';
+                }
+
+                // Recent activity
+                const activityDiv = document.getElementById('recent-activity');
+                if (data.recent_activity.length > 0) {
+                    activityDiv.innerHTML = data.recent_activity.slice(0, 10).map(email => {
+                        const date = new Date(email.sent_at);
+                        const timeAgo = getTimeAgo(date);
+                        return `
+                            <div class="activity-item">
+                                <div class="activity-info">
+                                    <div class="subject">${email.subject || 'Untitled'}</div>
+                                    <div class="meta">
+                                        To: ${email.recipient_email || email.user_id} •
+                                        <span class="badge ${email.status}">${email.status}</span>
+                                    </div>
+                                </div>
+                                <div class="activity-time">${timeAgo}</div>
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    activityDiv.innerHTML = '<div class="no-data">No recent activity</div>';
+                }
+
+                // System health
+                const { system_health } = data;
+                const sendgridStatus = document.getElementById('sendgrid-status');
+                const sendgridText = document.getElementById('sendgrid-text');
+
+                if (system_health.sendgrid_configured) {
+                    sendgridStatus.className = 'status-indicator active';
+                    sendgridText.textContent = system_health.sandbox_mode
+                        ? 'Connected (Sandbox Mode - emails not delivered)'
+                        : 'Connected and operational';
+                } else {
+                    sendgridStatus.className = 'status-indicator warning';
+                    sendgridText.textContent = 'Not configured - using mock mode';
+                }
+
+                const totalSize = system_health.users_file_size +
+                                 system_health.telemetry_file_size +
+                                 system_health.assignments_file_size +
+                                 system_health.sent_emails_file_size +
+                                 system_health.events_file_size;
+
+                document.getElementById('storage-text').textContent =
+                    `Total storage: ${formatBytes(totalSize)}`;
+
+            } catch (error) {
+                console.error('Failed to load stats:', error);
+            }
+        }
+
+        function getTimeAgo(date) {
+            const seconds = Math.floor((new Date() - date) / 1000);
+
+            if (seconds < 60) return 'Just now';
+            if (seconds < 3600) return Math.floor(seconds / 60) + 'm ago';
+            if (seconds < 86400) return Math.floor(seconds / 3600) + 'h ago';
+            return Math.floor(seconds / 86400) + 'd ago';
+        }
+
+        function formatBytes(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / 1048576).toFixed(1) + ' MB';
+        }
+
+        // Load stats on page load
+        loadStats();
+
+        // Auto-refresh every 30 seconds
+        refreshInterval = setInterval(loadStats, 30000);
+
+        // Clean up on page unload
+        window.addEventListener('beforeunload', () => {
+            if (refreshInterval) clearInterval(refreshInterval);
+        });
+    </script>
+</body>
+</html>

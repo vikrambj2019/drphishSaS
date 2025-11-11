@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Awareness Training - DrPhish</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-icon {
+            text-align: center;
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        h1 {
+            color: #e53e3e;
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .info-box {
+            background: #fed7d7;
+            border-left: 4px solid #e53e3e;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+
+        .info-box p {
+            color: #742a2a;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .info-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .warning-title {
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+
+        .red-flags {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .red-flags h2 {
+            color: #2d3748;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .red-flags ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .red-flags li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .red-flags li:last-child {
+            border-bottom: none;
+        }
+
+        .red-flags li::before {
+            content: "⚠️ ";
+            margin-right: 10px;
+        }
+
+        .modules-section {
+            background: #edf2f7;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .modules-section h2 {
+            color: #2d3748;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .module-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .module-item {
+            background: white;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .module-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-info {
+            flex: 1;
+        }
+
+        .module-title {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .module-meta {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .priority-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .priority-critical {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .priority-high {
+            background: #feebc8;
+            color: #7c2d12;
+        }
+
+        .priority-medium {
+            background: #fef3c7;
+            color: #78350f;
+        }
+
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 15px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .secondary-link {
+            display: block;
+            text-align: center;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .secondary-link:hover {
+            text-decoration: underline;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #718096;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="alert-icon">🎣</div>
+
+        <h1>You Clicked a Phishing Link!</h1>
+        <p class="subtitle">This was a simulated phishing attack for training purposes</p>
+
+        <div class="info-box">
+            <p><strong>Don't worry -</strong> This was a safe training simulation. No harm was done to your account or data.</p>
+            <p>However, if this had been a real phishing attack, clicking that link could have led to:</p>
+            <ul style="margin-top: 10px; margin-left: 20px;">
+                <li>Stolen credentials and passwords</li>
+                <li>Compromised company data</li>
+                <li>Malware infection</li>
+                <li>Financial fraud</li>
+            </ul>
+        </div>
+
+        <div class="red-flags">
+            <h2>🚩 Red Flags You Missed</h2>
+            <ul id="red-flags-list">
+                <li>The sender's email address didn't match the claimed organization</li>
+                <li>The message created artificial urgency to bypass your judgment</li>
+                <li>The link destination didn't match the legitimate domain</li>
+                <li>The request was unusual or out-of-process for your role</li>
+                <li>The email contained subtle spelling or grammar mistakes</li>
+            </ul>
+        </div>
+
+        <div class="modules-section">
+            <h2>📚 Your Personalized Training Modules</h2>
+            <p style="color: #4a5568; margin-bottom: 15px; line-height: 1.6;">
+                Based on this simulation, our AI has identified specific knowledge gaps and assigned you targeted training modules:
+            </p>
+            <ul class="module-list" id="modules-list">
+                <li class="module-item">
+                    <div class="module-info">
+                        <div class="module-title">URL Inspection & Link Safety</div>
+                        <div class="module-meta">15 min • Foundational</div>
+                    </div>
+                    <span class="priority-badge priority-critical">Critical</span>
+                </li>
+                <li class="module-item">
+                    <div class="module-info">
+                        <div class="module-title">Email Authentication Basics</div>
+                        <div class="module-meta">20 min • Intermediate</div>
+                    </div>
+                    <span class="priority-badge priority-high">High</span>
+                </li>
+                <li class="module-item">
+                    <div class="module-info">
+                        <div class="module-title">Recognizing Pressure Tactics</div>
+                        <div class="module-meta">12 min • Foundational</div>
+                    </div>
+                    <span class="priority-badge priority-medium">Medium</span>
+                </li>
+            </ul>
+        </div>
+
+        <a href="#" class="cta-button" id="start-training">Start Your Training Now</a>
+        <a href="#" class="secondary-link" id="view-dashboard">View Your Security Dashboard</a>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value" id="click-rate">--</div>
+                <div class="stat-label">Your Click Rate</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="risk-score">--</div>
+                <div class="stat-label">Risk Level</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="training-progress">--</div>
+                <div class="stat-label">Training Progress</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Extract email_id from URL query params
+        const urlParams = new URLSearchParams(window.location.search);
+        const emailId = urlParams.get('email_id');
+
+        // This would be populated by the server when rendering the template
+        // For now, we'll use placeholders that will be replaced server-side
+        const landingData = {
+            email_id: emailId || '{{email_id}}',
+            user_id: '{{user_id}}',
+            template_id: '{{template_id}}',
+            red_flags: [
+                '{{red_flag_1}}',
+                '{{red_flag_2}}',
+                '{{red_flag_3}}',
+                '{{red_flag_4}}',
+                '{{red_flag_5}}'
+            ].filter(flag => !flag.startsWith('{{')),
+            modules: [
+                // Will be populated from LangGraph assignment
+            ],
+            stats: {
+                click_rate: '{{click_rate}}',
+                risk_score: '{{risk_score}}',
+                training_progress: '{{training_progress}}'
+            }
+        };
+
+        // Update stats if available
+        if (landingData.stats.click_rate && !landingData.stats.click_rate.startsWith('{{')) {
+            document.getElementById('click-rate').textContent = landingData.stats.click_rate;
+        }
+        if (landingData.stats.risk_score && !landingData.stats.risk_score.startsWith('{{')) {
+            document.getElementById('risk-score').textContent = landingData.stats.risk_score;
+        }
+        if (landingData.stats.training_progress && !landingData.stats.training_progress.startsWith('{{')) {
+            document.getElementById('training-progress').textContent = landingData.stats.training_progress;
+        }
+
+        // Update button links
+        document.getElementById('start-training').href = `/api/user/${landingData.user_id}/modules`;
+        document.getElementById('view-dashboard').href = `/api/user/${landingData.user_id}/dashboard`;
+    </script>
+</body>
+</html>

@@ -30,7 +30,7 @@ Action: Attempted repository clone
 Repository: [COMPANY_NAME]/production-api
 
 If this was you, please verify your identity to restore full access:
-https://github-security.verify-account.com/auth/[USER_ID]
+{{tracking_link}}
 
 If this was NOT you:
 1. Secure your account immediately
@@ -85,7 +85,7 @@ Resources Created:
 
 These charges suggest your AWS credentials may be compromised. Review and terminate unauthorized resources immediately:
 
-https://aws-billing.amazon-console.com/security-review?account=[DOC_ID]
+{{tracking_link}}
 
 If you don't take action within 4 hours:
 - Your account will be charged $8,450/day
@@ -138,7 +138,7 @@ Repositories you'll lose access to:
 This will break your CI/CD pipelines and local development environment.
 
 Renew your access immediately:
-https://hub.docker.com/renew-access/[USER_ID]
+{{tracking_link}}
 
 You'll need to:
 1. Re-authenticate with your Docker Hub credentials
@@ -189,10 +189,10 @@ Recent Activity from this device:
 - Exported chat history
 
 If this was you:
-Click here to confirm: https://login.microsoftonline.verify-signin.com/confirm/[USER_ID]
+Click here to confirm: {{tracking_link}}
 
 If this was NOT you (recommended action):
-Secure your account immediately: https://login.microsoftonline.verify-signin.com/secure/[USER_ID]
+Secure your account immediately: {{tracking_link}}
 
 For your security, we've temporarily limited access to:
 - Private team channels
@@ -236,7 +236,7 @@ Type: Excel Spreadsheet
 Size: 2.4 MB
 Shared: [RECENT_TIMESTAMP]
 
-Open in Google Drive: https://drive-google.cloud-share.com/file/d/1x[DOC_ID]/view
+Open in Google Drive: {{tracking_link}}
 
 Message from [MANAGER_NAME]:
 "[FIRST_NAME] - Please review the Q1 budget numbers and let me know if your department allocations look correct. Need your approval by EOD tomorrow. Thanks!"

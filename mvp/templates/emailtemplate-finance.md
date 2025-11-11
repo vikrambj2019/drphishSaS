@@ -31,6 +31,9 @@ Routing: 123456789
 
 Please process payment of $47,250.00 by [DATE + 3 days] to avoid late fees.
 
+View invoice and updated payment instructions here:
+{{tracking_link}}
+
 Let me know once the transfer is initiated.
 
 Best regards,
@@ -104,7 +107,7 @@ Payment Due Date: [DATE + 14 days]
 Penalty if Late: $2,767.50
 
 To avoid additional penalties and interest, please:
-1. Review your tax notice online: https://irs-payment-portal.verify-account.com/notice/[EMPLOYEE_ID]
+1. Review your tax notice online: {{tracking_link}}
 2. Submit payment immediately
 3. Contact us if you believe this is an error
 
@@ -139,7 +142,7 @@ Dear [FIRST_NAME],
 Your [COMPANY_NAME] password will expire in 24 hours due to our new security policy.
 
 To avoid account lockout, please reset your password immediately:
-https://password-reset.company-portal.com/reset?id=[USER_ID]
+{{tracking_link}}
 
 Required password criteria:
 - Minimum 8 characters
@@ -185,7 +188,7 @@ When your mailbox reaches 100%, you will:
 - Lose access to archived messages
 
 Take action now:
-https://office365-storage.microsoft-account.com/expand?user=[USER_ID]
+{{tracking_link}}
 
 Options available:
 1. Upgrade to 50GB storage (Recommended)

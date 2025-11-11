@@ -40,4 +40,41 @@ def _chat_v1(messages, temperature: float):
         try:
             resp = client.chat.completions.create(
                 model=m, messages=messages, temperature=temperature
-           
+            )
+            return {"content": resp.choices[0].message.content}
+        except Exception as e:  # model not found or access issue
+            # If explicitly model-related, try next; otherwise re-raise
+            msg = str(e).lower()
+            if "model" in msg and ("not exist" in msg or "not found" in msg or "access" in msg):
+                continue
+            # Network or other error: surface stub response to avoid crashing
+            return {"content": f"[LLM error: {type(e).__name__}]"}
+    return {"content": "[LLM fallback exhausted: no accessible model]"}
+
+
+def _chat_legacy(messages, temperature: float):
+    # Legacy SDK fallback
+    try:
+        import openai  # type: ignore
+    except Exception:
+        return None
+    openai.api_key = os.getenv("OPENAI_API_KEY")
+    resp = openai.ChatCompletion.create(
+        model=get_model(), messages=messages, temperature=temperature
+    )
+    return {"content": resp["choices"][0]["message"]["content"]}
+
+
+def chat(messages, temperature: float = 0.2):
+    """Call OpenAI Chat Completions with best-effort import strategy."""
+    load_env()
+    if not os.getenv("OPENAI_API_KEY"):
+        return {"content": "[LLM disabled: missing OPENAI_API_KEY]"}
+    # Try new SDK, then legacy
+    resp = _chat_v1(messages, temperature)
+    if resp:
+        return resp
+    resp = _chat_legacy(messages, temperature)
+    if resp:
+        return resp
+    return {"content": "[OpenAI SDK not installed]"}

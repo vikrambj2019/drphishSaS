@@ -64,3 +64,70 @@ def load_telemetry() -> Dict[str, Any]:
 def save_telemetry(data: Dict[str, Any]):
     save_json(telemetry_path(), data)
 
+
+def sent_emails_path() -> Path:
+    return DATA / "sent_emails.json"
+
+
+def load_sent_emails() -> Dict[str, Any]:
+    """Load all sent emails indexed by email_id"""
+    return load_json(sent_emails_path(), default={})
+
+
+def save_sent_email(email_id: str, metadata: Dict[str, Any]):
+    """Save a sent email record"""
+    emails = load_sent_emails()
+    emails[email_id] = metadata
+    save_json(sent_emails_path(), emails)
+
+
+def get_sent_email(email_id: str) -> Optional[Dict[str, Any]]:
+    """Get a specific sent email by ID"""
+    emails = load_sent_emails()
+    return emails.get(email_id)
+
+
+def update_email_event(email_id: str, event_type: str, timestamp: str):
+    """
+    Update email event (opened_at, clicked_at, reported_at)
+
+    Args:
+        email_id: Unique email identifier
+        event_type: One of 'opened', 'clicked', 'reported'
+        timestamp: ISO format timestamp
+    """
+    emails = load_sent_emails()
+    if email_id not in emails:
+        return False
+
+    email = emails[email_id]
+
+    # Update the appropriate timestamp
+    if event_type == "opened":
+        email["opened_at"] = timestamp
+        if email["status"] == "sent":
+            email["status"] = "opened"
+    elif event_type == "clicked":
+        email["clicked_at"] = timestamp
+        email["status"] = "clicked"
+    elif event_type == "reported":
+        email["reported_at"] = timestamp
+        email["status"] = "reported"
+
+    emails[email_id] = email
+    save_json(sent_emails_path(), emails)
+    return True
+
+
+def get_user_emails(user_id: str) -> List[Dict[str, Any]]:
+    """Get all emails sent to a specific user"""
+    emails = load_sent_emails()
+    user_emails = []
+    for email_id, email in emails.items():
+        if email.get("user_id") == user_id:
+            user_emails.append({"email_id": email_id, **email})
+
+    # Sort by sent_at descending
+    user_emails.sort(key=lambda x: x.get("sent_at", ""), reverse=True)
+    return user_emails
+
